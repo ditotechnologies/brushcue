@@ -1,5 +1,5 @@
 # (c) Dito Technologies LLC. Auto-generated. Do not modify directly.
-# hash: 237e6fe9a214208deeb086f57ec0c50cd5599b198968bece1960639fddab4fba
+# hash: 74b891a2ec2288b5197e051a201f0eaa9c66d43a8aba274017fd33053e4e2f73
 # generated from templates/py_type.jinja
 
 from __future__ import annotations
@@ -92,6 +92,18 @@ class Float(Object):
         float1_parsed = input_parsers.parse_float_graph(self)
         float2_parsed = input_parsers.parse_float_graph(float2)
         result = _internal.float_divide_internal(float1_parsed, float2_parsed)
+        return Float(result)
+
+    @staticmethod
+    def e() -> Float:
+        """E
+
+        Returns Euler's number e as a float
+
+        Returns:
+            Graph: A graph node producing a Float.
+        """
+        result = _internal.float_e_internal()
         return Float(result)
 
     def equals(self, float_2) -> bool.Bool:
@@ -196,6 +208,34 @@ class Float(Object):
         result = _internal.float_less_than_or_equal_internal(float_1_parsed, float_2_parsed)
         from .bool import Bool
         return Bool(result)
+
+    def ln(self) -> Float:
+        """Float Natural Log
+
+        Returns the natural logarithm (base e) of a number
+
+        Returns:
+            Graph: A graph node producing a Float.
+        """
+        number_parsed = input_parsers.parse_float_graph(self)
+        result = _internal.float_ln_internal(number_parsed)
+        return Float(result)
+
+    def log(self, base) -> Float:
+        """Float Log
+
+        Returns the logarithm of a number with the given base
+
+        Args:
+            base: Graph of Float
+
+        Returns:
+            Graph: A graph node producing a Float.
+        """
+        number_parsed = input_parsers.parse_float_graph(self)
+        base_parsed = input_parsers.parse_float_graph(base)
+        result = _internal.float_log_internal(number_parsed, base_parsed)
+        return Float(result)
 
     def max(self, float2) -> Float:
         """Float Max
