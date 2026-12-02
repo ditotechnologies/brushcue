@@ -1,5 +1,5 @@
 # (c) Dito Technologies LLC. Auto-generated. Do not modify directly.
-# hash: 869561654092f7f2be8b7c443eebf008e74469f9eaa56b2b961373f1ba409ca7
+# hash: 2d81d0109b32b680cd1b8054c6608157d32ee5949afe3d88de4260d835c6b046
 # generated from templates/py_brushcue_init.jinja
 
 from __future__ import annotations
@@ -141,6 +141,8 @@ from .path import Path
 from .path_command import PathCommand
 
 from .path_command_list import PathCommandList
+
+from .path_list import PathList
 
 from .pixel_encoding import PixelEncoding
 
@@ -321,6 +323,8 @@ __all__ = [
     "PathCommand",
 
     "PathCommandList",
+
+    "PathList",
 
     "PixelEncoding",
 

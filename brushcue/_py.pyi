@@ -1,5 +1,5 @@
 # (c) Dito Technologies LLC. Auto-generated. Do not modify directly.
-# hash: 4eaa96b2affc863b98ea48de20586f7513967af4ccd96cf70070c49c3bb240bc
+# hash: 5da37482111c98bc06820b23df4eac424824fa82b4e4acbbfbc9a5e060fd989a
 # generated from templates/py_brushcue_stubs.jinja
 
 from __future__ import annotations
@@ -514,6 +514,8 @@ def painter_add_styled_text_internal(painter: Graph, styled_string: Graph) -> Gr
 def painter_bounds_internal(painter: Graph) -> Graph: ...
 
 def painter_from_painted_illustrations_internal(illustrations: Graph) -> Graph: ...
+
+def painter_mask_path_mosaic_internal(mask: Graph, paths: Graph, path_scale_transform: Graph, brush: Graph) -> Graph: ...
 
 def painter_new_internal() -> Graph: ...
 
