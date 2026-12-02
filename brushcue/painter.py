@@ -1,5 +1,5 @@
 # (c) Dito Technologies LLC. Auto-generated. Do not modify directly.
-# hash: 6aa6ff86257e9300ac121bf3c3ca5e486a03bc2a0bae856d887d993118e2cafc
+# hash: 88715db23d58d4d37040ec8d80331a3179288d0897418d0536122aa26f8680e6
 # generated from templates/py_type.jinja
 
 from __future__ import annotations
@@ -132,6 +132,28 @@ class Painter(Object):
         """
         illustrations_parsed = input_parsers.parse_graph(illustrations)
         result = _internal.painter_from_painted_illustrations_internal(illustrations_parsed)
+        return Painter(result)
+
+    @staticmethod
+    def mask_path_mosaic(mask, paths, path_scale_transform, brush) -> Painter:
+        """Painter Mask Path Mosaic
+
+        Fills the white area of a mask by repeating the given paths drawn with the brush, keeping them inside the mask and from overlapping. Returns a painter with every placed path.
+
+        Args:
+            mask: Graph of Composition
+            paths: Graph of PathList
+            path_scale_transform: Graph of Transform2
+            brush: Graph of Brush
+
+        Returns:
+            Graph: A graph node producing a Painter.
+        """
+        mask_parsed = input_parsers.parse_graph(mask)
+        paths_parsed = input_parsers.parse_graph(paths)
+        path_scale_transform_parsed = input_parsers.parse_graph(path_scale_transform)
+        brush_parsed = input_parsers.parse_graph(brush)
+        result = _internal.painter_mask_path_mosaic_internal(mask_parsed, paths_parsed, path_scale_transform_parsed, brush_parsed)
         return Painter(result)
 
     @staticmethod

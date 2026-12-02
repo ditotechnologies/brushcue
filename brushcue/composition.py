@@ -1,5 +1,5 @@
 # (c) Dito Technologies LLC. Auto-generated. Do not modify directly.
-# hash: 61eaffee408d2760863b80fafafd688bfe0831e7cc4b32bfe14630ea8372ef15
+# hash: e53c51383b00f34951b0238fe2ae953b7d45531f285b314a291ae88891f3689e
 # generated from templates/py_type.jinja
 
 from __future__ import annotations
@@ -16,7 +16,6 @@ if TYPE_CHECKING:
     from . import color_representation
     from . import image
     from . import ok_lab_hist
-    from . import painter
     from . import profiled_color
     from . import profiled_color_list
 
@@ -1335,24 +1334,3 @@ class Composition(Object):
         effect_radius_parsed = input_parsers.parse_float_graph(effect_radius)
         result = _internal.composition_zoom_blur_internal(composition_parsed, center_parsed, strength_parsed, falloff_parsed, effect_radius_parsed)
         return Composition(result)
-
-    def mask_path_mosaic(self, paths, path_scale_transform, brush) -> painter.Painter:
-        """Painter Mask Path Mosaic
-
-        Fills the white area of a mask by repeating the given paths drawn with the brush, keeping them inside the mask and from overlapping. Returns a painter with every placed path.
-
-        Args:
-            paths: Graph of PathList
-            path_scale_transform: Graph of Transform2
-            brush: Graph of Brush
-
-        Returns:
-            Graph: A graph node producing a Painter.
-        """
-        mask_parsed = input_parsers.parse_graph(self)
-        paths_parsed = input_parsers.parse_graph(paths)
-        path_scale_transform_parsed = input_parsers.parse_graph(path_scale_transform)
-        brush_parsed = input_parsers.parse_graph(brush)
-        result = _internal.painter_mask_path_mosaic_internal(mask_parsed, paths_parsed, path_scale_transform_parsed, brush_parsed)
-        from .painter import Painter
-        return Painter(result)
