@@ -1,4 +1,4 @@
-from brushcue import Bool, Float, Int
+from brushcue import Bool, Float, Int, String
 
 
 def setup_operators():
@@ -27,6 +27,8 @@ def setup_operators():
     Int.__lt__ = Int.less_than
     Int.__le__ = Int.less_than_or_equal
     Int.__eq__ = Int.equals
+
+    String.__eq__ = String.equals
 
     Bool.__and__ = Bool.and_
     Bool.__rand__ = lambda self, other: Bool.and_(other, self)
