@@ -1,5 +1,5 @@
 # (c) Dito Technologies LLC. Auto-generated. Do not modify directly.
-# hash: 13cac9d7c8ed8f1a689eeaee33a9277832d09cbfba23e0c5a18c648d0a2047e2
+# hash: 5230e86914bad488e132acf741b040033c2d88c2417550b584adefb7387e5c07
 # generated from templates/py_type.jinja
 
 from __future__ import annotations
@@ -10,6 +10,7 @@ from . import _py as _internal, input_parsers
 from .object import Object
 
 if TYPE_CHECKING:
+    from . import bool
     from . import character
     from . import character_list
     from . import string_list
@@ -37,6 +38,23 @@ class String(Object):
         result = _internal.list_directory_internal(path_parsed, recursive_parsed)
         from .string_list import StringList
         return StringList(result)
+
+    def equals(self, string_2) -> bool.Bool:
+        """String Equals
+
+        Checks if two strings are equal
+
+        Args:
+            string_2: Graph of String
+
+        Returns:
+            Graph: A graph node producing a Bool.
+        """
+        string_1_parsed = input_parsers.parse_string_graph(self)
+        string_2_parsed = input_parsers.parse_string_graph(string_2)
+        result = _internal.string_equals_internal(string_1_parsed, string_2_parsed)
+        from .bool import Bool
+        return Bool(result)
 
     def to_character(self) -> character.Character:
         """String to Character
