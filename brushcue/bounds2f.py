@@ -1,5 +1,5 @@
 # (c) Dito Technologies LLC. Auto-generated. Do not modify directly.
-# hash: 37d46d5ef4bbb33f11de7511efe76bf2d7f3beb51b46ba273a351a65d6b08467
+# hash: 14d753a6ef3f1efda5c8e8622505619bdfe5ed408148ee96789e58ea79d0755e
 # generated from templates/py_type.jinja
 
 from __future__ import annotations
@@ -11,6 +11,8 @@ from .object import Object
 
 if TYPE_CHECKING:
     from . import float
+    from . import point2f
+    from . import vector2f
 
 
 class Bounds2f(Object):
@@ -18,6 +20,19 @@ class Bounds2f(Object):
 
     def execute(self, context):
         return self._inner.execute(context).as_bounds2f()
+
+    def center(self) -> point2f.Point2f:
+        """Bounds2f Center
+
+        Gets the center of the bounds.
+
+        Returns:
+            Graph: A graph node producing a Point2f.
+        """
+        bounds_parsed = input_parsers.parse_graph(self)
+        result = _internal.bounds2f_center_internal(bounds_parsed)
+        from .point2f import Point2f
+        return Point2f(result)
 
     @staticmethod
     def from_x_y_width_height(x, y, width, height) -> Bounds2f:
@@ -79,6 +94,19 @@ class Bounds2f(Object):
         result = _internal.bounds2f_min_y_internal(bounds_parsed)
         from .float import Float
         return Float(result)
+
+    def size(self) -> vector2f.Vector2f:
+        """Bounds2f Size
+
+        Gets the size (width, height) of the bounds as a vector.
+
+        Returns:
+            Graph: A graph node producing a Vector2f.
+        """
+        bounds_parsed = input_parsers.parse_graph(self)
+        result = _internal.bounds2f_size_internal(bounds_parsed)
+        from .vector2f import Vector2f
+        return Vector2f(result)
 
     def width(self) -> float.Float:
         """Bounds2f Width
