@@ -1,5 +1,5 @@
 # (c) Dito Technologies LLC. Auto-generated. Do not modify directly.
-# hash: 17e2553162c2ca6be552a79d5552bd4eea30a686c345696f8bff8c39203a4a66
+# hash: 109b3514d1ad17e6700aef5566c37fbdbdd6124e6fea01e361f31e555c58699c
 # generated from templates/py_type.jinja
 
 from __future__ import annotations
@@ -129,6 +129,22 @@ class List(AnyGraph, Generic[_ListItemT]):
         list_parsed = input_parsers.parse_graph(self)
         index_parsed = input_parsers.parse_int_graph(index)
         result = _internal.list_get_internal(list_parsed, index_parsed)
+        return input_parsers.resolve_output_graph(
+            result,
+            self,
+            "Object",
+        )
+
+    def last(self) -> _ListItemT:
+        """List Last
+
+        Returns the last element of a list
+
+        Returns:
+            Graph: A graph node producing a Object.
+        """
+        list_parsed = input_parsers.parse_graph(self)
+        result = _internal.list_last_internal(list_parsed)
         return input_parsers.resolve_output_graph(
             result,
             self,
