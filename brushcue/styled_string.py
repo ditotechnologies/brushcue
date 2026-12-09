@@ -1,5 +1,5 @@
 # (c) Dito Technologies LLC. Auto-generated. Do not modify directly.
-# hash: 66ad6c5fdfeec4f2a02d8f46b330c52aaebb1f9b792443881365a946f92e02da
+# hash: 125864866af3151d29948e7b6d0404d95267c6b04594057c646cbaee15ec31ef
 # generated from templates/py_type.jinja
 
 from __future__ import annotations
@@ -10,6 +10,7 @@ from . import _py as _internal, input_parsers
 from .object import Object
 
 if TYPE_CHECKING:
+    from . import painted_illustration_list
     from . import styled_character_list
 
 
@@ -87,3 +88,16 @@ class StyledString(Object):
         result = _internal.styled_string_to_characters_internal(styled_string_parsed)
         from .styled_character_list import StyledCharacterList
         return StyledCharacterList(result)
+
+    def to_painted_illustrations(self) -> painted_illustration_list.PaintedIllustrationList:
+        """Styled String to Painted Illustrations
+
+        Returns one painted illustration per glyph of the styled string, in layout order. Each glyph's path is in its own frame, with one instance transform that moves it to its place in the layout. Spaces and newlines have none.
+
+        Returns:
+            Graph: A graph node producing a PaintedIllustrationList.
+        """
+        styled_string_parsed = input_parsers.parse_graph(self)
+        result = _internal.styled_string_to_painted_illustrations_internal(styled_string_parsed)
+        from .painted_illustration_list import PaintedIllustrationList
+        return PaintedIllustrationList(result)
