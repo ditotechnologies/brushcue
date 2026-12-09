@@ -1,5 +1,5 @@
 # (c) Dito Technologies LLC. Auto-generated. Do not modify directly.
-# hash: e53c51383b00f34951b0238fe2ae953b7d45531f285b314a291ae88891f3689e
+# hash: 4118b9c591a4d729ee54a1d40649cae92ca991ba3b4eac4065136b40ccf961a2
 # generated from templates/py_type.jinja
 
 from __future__ import annotations
@@ -775,6 +775,22 @@ class Composition(Object):
         result = _internal.composition_locate_internal(composition_parsed, prompt_parsed, positive_points_parsed, negative_points_parsed)
         from .bounds2f_list import Bounds2fList
         return Bounds2fList(result)
+
+    def mask_repeat_fill_mosaic(self, fills) -> Composition:
+        """Composition Mask Repeat Fill Mosaic
+
+        Fills the white area of a mask by repeating the given fills, keeping them inside the mask and from overlapping. Painter fills keep their own styles and are drawn on top of the other fills. Fails if no fill fits in the mask.
+
+        Args:
+            fills: Graph of CompositionList
+
+        Returns:
+            Graph: A graph node producing a Composition.
+        """
+        mask_parsed = input_parsers.parse_graph(self)
+        fills_parsed = input_parsers.parse_graph(fills)
+        result = _internal.composition_mask_repeat_fill_mosaic_internal(mask_parsed, fills_parsed)
+        return Composition(result)
 
     def max_color(self) -> profiled_color.ProfiledColor:
         """Composition Max Color
