@@ -1,5 +1,5 @@
 # (c) Dito Technologies LLC. Auto-generated. Do not modify directly.
-# hash: 9010ecfea611957a0137be9d6ce0495b8697777efbb5857472e32e72d9dae548
+# hash: 1a446af5e84153239619451b49326bbf7eaacd2093d7177608b42d7b9e49834a
 # generated from templates/py_brushcue_stubs.jinja
 
 from __future__ import annotations
@@ -233,7 +233,7 @@ def composition_liquify_internal(composition: Graph, amplitude: Graph, frequency
 
 def composition_locate_internal(composition: Graph, prompt: Graph, positive_points: Graph, negative_points: Graph) -> Graph: ...
 
-def composition_mask_repeat_fill_mosaic_internal(mask: Graph, fills: Graph) -> Graph: ...
+def composition_mask_repeat_fill_mosaic_internal(mask: Graph, fills: Graph, overlap_strength: Graph) -> Graph: ...
 
 def composition_max_color_internal(composition: Graph) -> Graph: ...
 
