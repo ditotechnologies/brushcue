@@ -1,5 +1,5 @@
 # (c) Dito Technologies LLC. Auto-generated. Do not modify directly.
-# hash: 5230e86914bad488e132acf741b040033c2d88c2417550b584adefb7387e5c07
+# hash: 5f1e115b9f93f9bc25aa5247a00e4d6c0d4fc873ee784ee0dc0a66788d886bb7
 # generated from templates/py_type.jinja
 
 from __future__ import annotations
@@ -25,7 +25,7 @@ class String(Object):
     def list_directory(self, recursive) -> string_list.StringList:
         """List Directory
 
-        Lists the paths of all files in a directory relative to the project root, optionally recursing into subdirectories.
+        Lists the paths of all files in a directory relative to the project root, optionally recursing into subdirectories. Path is relative to the project root; use "" or "." for the root.
 
         Args:
             recursive: Graph of Bool

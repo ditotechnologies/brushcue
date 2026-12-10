@@ -1,5 +1,5 @@
 # (c) Dito Technologies LLC. Auto-generated. Do not modify directly.
-# hash: 4b3de4c460d922828fbf4f12fe0bcfaf82310e04bb18f138bd58e72f8b9180c8
+# hash: 3c2d3c9b0a461076427c87e77f859fad09d6442d38511e7950c82616004688fa
 # generated from templates/py_type.jinja
 
 from __future__ import annotations
@@ -348,7 +348,7 @@ class Composition(Object):
     def convolution(self, kernel, kernel_width, kernel_height) -> Composition:
         """Composition Convolution
 
-        Performs a convolution on an composition
+        Performs a convolution on a composition using a kernel of the given width and height.
 
         Args:
             kernel: Graph of FloatList
@@ -404,7 +404,7 @@ class Composition(Object):
     def emboss(self, angle, distance, amount) -> Composition:
         """Composition Emboss
 
-        Applies an emboss effect, turning edges into a raised relief lit from the given angle. Flat areas become mid-gray; a negative amount debosses.
+        Applies an emboss effect, turning edges into a raised relief. Angle is the direction the light comes from in radians, distance is the spacing in pixels between the samples compared on each side of a pixel, and amount is the relief strength. Flat areas become mid-gray; a negative amount debosses.
 
         Args:
             angle: Graph of Float
@@ -779,7 +779,7 @@ class Composition(Object):
     def mask_repeat_fill_mosaic(self, fills, overlap_strength) -> Composition:
         """Composition Mask Repeat Fill Mosaic
 
-        Fills the white area of a mask by repeating the given fills, keeping them inside the mask and from overlapping. Painter fills keep their own styles and are drawn on top of the other fills. Fails if no fill fits in the mask.
+        Fills the white area of a mask by repeating the given fills, keeping them inside the mask and from overlapping; black areas are left empty. Each placement uses whichever fill fits best. Painter fills keep their own styles and are drawn on top of the other fills; other fills are drawn as images. Overlap strength controls how strongly fills are kept from overlapping - 0 ignores overlap, 1 is the default, and larger values avoid overlap more strongly. Fails if no fill fits in the mask.
 
         Args:
             fills: Graph of CompositionList
@@ -940,7 +940,7 @@ class Composition(Object):
     def opaque_bounds(self, alpha_threshold) -> bounds2f.Bounds2f:
         """Composition Opaque Bounds
 
-        Computes the bounding box of the pixels in a composition whose alpha is greater than the threshold. Unlike Composition Bounds, transparent regions are excluded.
+        Computes the bounding box of the pixels in a composition whose alpha is strictly greater than the alpha threshold. Unlike Composition Bounds, transparent regions are excluded.
 
         Args:
             alpha_threshold: Graph of Float

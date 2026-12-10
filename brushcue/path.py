@@ -1,5 +1,5 @@
 # (c) Dito Technologies LLC. Auto-generated. Do not modify directly.
-# hash: f6d8a6d29df4252679236276dee9ee83e1edb57bd48a00dc4758abe24fe913ba
+# hash: ae3f63e857ef27c9ec9d0198cb7726441e45fd2795b52159ba1ec3a5214b15d9
 # generated from templates/py_type.jinja
 
 from __future__ import annotations
@@ -56,7 +56,7 @@ class Path(Object):
     def cubic_bezier_to_point(self, control_point_1, control_point_2, point) -> Path:
         """Path Cubic Bézier to Point
 
-        Moves the path from its current point to another with a cubic Bézier curve shaped by two control points.
+        Moves the path from its current point to another with a cubic Bézier curve shaped by two control points. Control point 1 sets the direction leaving the current point and control point 2 sets the direction arriving at the end point.
 
         Args:
             control_point_1: Graph of Point2f

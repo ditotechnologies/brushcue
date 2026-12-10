@@ -1,5 +1,5 @@
 # (c) Dito Technologies LLC. Auto-generated. Do not modify directly.
-# hash: fe6d5bfa73789fe31cb7fd4dfafb27e0ceec21814e2fb269963a72ede3d287b3
+# hash: 7c75873a72e4556b81582fe8992114062d90bf303c1c29e6657c10c204294383
 # generated from templates/py_type.jinja
 
 from __future__ import annotations
@@ -153,7 +153,7 @@ class PathCommand(Object):
     def cubic_bezier_to_point(control_point_1, control_point_2, coordinate, time, pressure, azimuth_angle, altitude_angle) -> PathCommand:
         """Path Command Cubic Bézier To
 
-        A command for a path to draw a cubic Bézier curve to a point, shaped by two control points.
+        A command for a path to draw a cubic Bézier curve to a point, shaped by two control points. Control point 1 sets the direction leaving the current point and control point 2 sets the direction arriving at the end point.
 
         Args:
             control_point_1: Graph of Point2f
