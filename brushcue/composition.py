@@ -1,5 +1,5 @@
 # (c) Dito Technologies LLC. Auto-generated. Do not modify directly.
-# hash: 3c2d3c9b0a461076427c87e77f859fad09d6442d38511e7950c82616004688fa
+# hash: 80ecac0102fc034653e3c22d8ff38ef7f692dc73d43b0f4c3ded70c0799296de
 # generated from templates/py_type.jinja
 
 from __future__ import annotations
@@ -603,6 +603,26 @@ class Composition(Object):
         composition_parsed = input_parsers.parse_graph(self)
         sigma_parsed = input_parsers.parse_float_graph(sigma)
         result = _internal.composition_gaussian_blur_internal(composition_parsed, sigma_parsed)
+        return Composition(result)
+
+    def gradient_map(self, stops, black_point, white_point) -> Composition:
+        """Composition Gradient Map
+
+        Recolors a composition by lightness through a gradient of evenly spaced color stops, from darkest (first stop) to brightest (last stop). Lightness is OkLab L (0 to 1) - at or below black_point takes the first stop, at or above white_point the last, so narrowing them stretches the gradient over a low-contrast image. Stops are blended in OkLab, and their alpha multiplies the image's alpha. Accepts 1 to 64 stops. Useful for thermal, false color, night vision, sepia, and duotone looks.
+
+        Args:
+            stops: Graph of ProfiledColorList
+            black_point: Graph of Float
+            white_point: Graph of Float
+
+        Returns:
+            Graph: A graph node producing a Composition.
+        """
+        composition_parsed = input_parsers.parse_graph(self)
+        stops_parsed = input_parsers.parse_graph(stops)
+        black_point_parsed = input_parsers.parse_float_graph(black_point)
+        white_point_parsed = input_parsers.parse_float_graph(white_point)
+        result = _internal.composition_gradient_map_internal(composition_parsed, stops_parsed, black_point_parsed, white_point_parsed)
         return Composition(result)
 
     def grayscale(self) -> Composition:
