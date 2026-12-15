@@ -3,7 +3,7 @@ import os
 import re
 
 from . import _py
-from ._graph import _GraphWrapper, ensure_same_graph_type, resolve_output_graph, unwrap_graph
+from ._graph import _GraphWrapper, ensure_same_graph_type, graph_type_name, resolve_output_graph, unwrap_graph
 from ._py import bytes_constant_internal, image_from_bytes_internal, composition_from_image_internal, int_constant_internal, float_constant_internal, string_constant_internal, bool_constant_internal
 
 def parse_composition_graph(x) -> _py.Graph:

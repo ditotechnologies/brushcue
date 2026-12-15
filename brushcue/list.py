@@ -1,5 +1,5 @@
 # (c) Dito Technologies LLC. Auto-generated. Do not modify directly.
-# hash: 109b3514d1ad17e6700aef5566c37fbdbdd6124e6fea01e361f31e555c58699c
+# hash: 3f6906e2f229d98ec00ddf2d1e555cb7cbd295101ccd022c217c37c704f04270
 # generated from templates/py_type.jinja
 
 from __future__ import annotations
@@ -103,7 +103,7 @@ class List(AnyGraph, Generic[_ListItemT]):
         if not hasattr(fn, "__brushcue_make_graph__"):
             raise TypeError("fn must be annotated with @brushcue_fn")
         dispatched_graphs = fn.__brushcue_make_graph__([
-            _internal.TypeDefinition.from_name("Object"),
+            _internal.TypeDefinition.from_name(input_parsers.graph_type_name(initial_accumulator)),
             _internal.TypeDefinition.from_name(self._resolved_type.__name__)
             ])
         result = _internal.list_fold_internal(list_parsed, initial_accumulator_parsed, *dispatched_graphs

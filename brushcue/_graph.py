@@ -37,6 +37,41 @@ class _GraphWrapper:
         return self._inner.execute(context)
 
 
+def as_graph_wrapper(value) -> _GraphWrapper:
+    """Return `value` as a typed graph wrapper, turning plain Python values into constants."""
+    if isinstance(value, _GraphWrapper):
+        return value
+    # bool is a subclass of int, so it has to be checked first.
+    if isinstance(value, bool):
+        from .bool import Bool
+
+        return Bool(_internal.bool_constant_internal(value))
+    if isinstance(value, int):
+        from .int import Int
+
+        return Int(_internal.int_constant_internal(value))
+    if isinstance(value, float):
+        from .float import Float
+
+        return Float(_internal.float_constant_internal(value))
+    if isinstance(value, str):
+        from .string import String
+
+        return String(_internal.string_constant_internal(value))
+    raise TypeError(f"Expected a typed graph or a plain value, got {type(value)}")
+
+
+def graph_type_name(value) -> str:
+    """The BrushCue type name of a typed graph or plain Python value, e.g. `Bounds2f`."""
+    from .list import List
+
+    wrapper = as_graph_wrapper(value)
+    # Generic `List` wrappers carry their item type; concrete list classes name themselves.
+    if type(wrapper) is List:
+        return f"{wrapper._resolved_type.__name__}List"
+    return type(wrapper).__name__
+
+
 _ObjectT = TypeVar("_ObjectT", bound="Object")
 _GraphT = TypeVar("_GraphT", bound="_GraphWrapper")
 
@@ -86,10 +121,11 @@ def resolve_output_graph(
     source: _GraphWrapper,
     output_type: str,
 ) -> _GraphWrapper:
-    if not isinstance(source, _GraphWrapper):
+    if isinstance(source, _internal.Graph):
         raise TypeError(
             "A generic output can only be resolved from a typed graph wrapper"
         )
+    source = as_graph_wrapper(source)
 
     resolved_type = source._resolved_type
     if output_type == "Any":
@@ -107,8 +143,9 @@ def ensure_same_graph_type(*values: _GraphWrapper) -> None:
     if not values:
         return
     for value in values:
-        if not isinstance(value, _GraphWrapper):
+        if isinstance(value, _internal.Graph):
             raise TypeError("Generic branches must be typed graph wrappers")
+    values = tuple(as_graph_wrapper(value) for value in values)
     expected = (type(values[0]), values[0]._resolved_type)
     for value in values[1:]:
         if (type(value), value._resolved_type) != expected:

@@ -1,9 +1,10 @@
 # (c) Dito Technologies LLC. Auto-generated. Do not modify directly.
-# hash: f2b7564f8cea920dba48c018fdbea21202568572c2a21c615482fdbaa19e3937
+# hash: 7efdba78bb2c7de530d80836196225c28d624225a64646b2990fcc036e691f9e
 # generated from templates/py_type.jinja
 
 from __future__ import annotations
 
+from . import _py as _internal, input_parsers
 from .list import List
 
 
@@ -16,3 +17,15 @@ class StringList(List):
 
     def execute(self, context):
         return self._inner.execute(context)
+
+    @staticmethod
+    def empty() -> StringList:
+        """String List Empty
+
+        Creates an empty list of String Lists.
+
+        Returns:
+            Graph: A graph node producing a StringList.
+        """
+        result = _internal.string_list_empty_internal()
+        return StringList(result)
