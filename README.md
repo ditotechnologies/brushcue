@@ -610,4 +610,8 @@ The following [BrushCue tools](https://www.brushcue.com/tools) have Python examp
 <td align="center" width="25%"><a href="https://www.brushcue.com/docs/py/examples/zoom-out-reveal-animation"><img src="https://www.brushcue.com/tools/zoom-out-reveal-animation/poster.jpeg" width="180" alt="Zoom Out Reveal Animation"></a><br>Zoom Out Reveal Animation<br><a href="https://www.brushcue.com/docs/py/examples/zoom-out-reveal-animation">Python</a> · <a href="https://www.brushcue.com/tools/zoom-out-reveal-animation">Web tool</a></td>
 </tr>
 </table>
+
+Additional examples without previews:
+
+- Compare Two Images: [Python](https://www.brushcue.com/docs/py/examples/compare-two-images) · [Web tool](https://www.brushcue.com/tools/compare-two-images)
 <!-- EXAMPLES:END -->
