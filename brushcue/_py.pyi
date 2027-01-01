@@ -1,5 +1,5 @@
 # (c) Dito Technologies LLC. Auto-generated. Do not modify directly.
-# hash: 5f5d61f46a9c4022a4add7c18fda57e804ef8085a9a188690e5d86a44c833ef2
+# hash: 4f425f183b716417075ee2f54dec29aa9927f454b8252dba49be4b98065bd7db
 # generated from templates/py_brushcue_stubs.jinja
 
 from __future__ import annotations
@@ -738,6 +738,8 @@ def styled_string_from_characters_max_width_internal(styled_character_list: Grap
 def styled_string_to_characters_internal(styled_string: Graph) -> Graph: ...
 
 def styled_string_to_painted_illustrations_internal(styled_string: Graph) -> Graph: ...
+
+def styled_string_with_line_spacing_internal(styled_string: Graph, line_spacing: Graph) -> Graph: ...
 
 def transform2_identity_internal() -> Graph: ...
 

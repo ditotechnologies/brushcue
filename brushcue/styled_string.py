@@ -1,5 +1,5 @@
 # (c) Dito Technologies LLC. Auto-generated. Do not modify directly.
-# hash: 125864866af3151d29948e7b6d0404d95267c6b04594057c646cbaee15ec31ef
+# hash: 53c8477b8b03f7619ae2aa4cacc5d6ab69658b418222195d5e8d26bc09862f43
 # generated from templates/py_type.jinja
 
 from __future__ import annotations
@@ -101,3 +101,19 @@ class StyledString(Object):
         result = _internal.styled_string_to_painted_illustrations_internal(styled_string_parsed)
         from .painted_illustration_list import PaintedIllustrationList
         return PaintedIllustrationList(result)
+
+    def with_line_spacing(self, line_spacing) -> StyledString:
+        """Styled String with Line Spacing
+
+        Returns the styled string with its line spacing set. Line spacing is the distance between lines as a multiple of the font's own line height, so 1 is the font's own spacing.
+
+        Args:
+            line_spacing: Graph of Float
+
+        Returns:
+            Graph: A graph node producing a StyledString.
+        """
+        styled_string_parsed = input_parsers.parse_graph(self)
+        line_spacing_parsed = input_parsers.parse_float_graph(line_spacing)
+        result = _internal.styled_string_with_line_spacing_internal(styled_string_parsed, line_spacing_parsed)
+        return StyledString(result)
