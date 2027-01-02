@@ -1,6 +1,6 @@
 [project]
 name = "brushcue"
-version = "1.4.26"
+version = "1.4.27"
 description = "Python API for the BrushCue media editing platform."
 readme = "README.md"
 requires-python = ">=3.11"
